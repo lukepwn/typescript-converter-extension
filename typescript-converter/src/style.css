@@ -1,0 +1,72 @@
+body {
+  width: 400px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Side-by-side editors */
+#editors-container {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+/* Input editor */
+#editor-input {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 300px;
+  max-height: 60vh;
+  overflow: auto;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #f9f9f9;
+  resize: vertical;
+}
+
+/* Output container (button lives here) */
+#editor-output {
+  position: relative; /* anchor for the button */
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 300px;
+  max-height: 60vh;
+  overflow: auto; /* scrolls */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #f9f9f9;
+  resize: vertical;
+}
+
+#copy-btn {
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background: white;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+#copy-btn:hover {
+  opacity: 1;
+}
+
+#convert-btn {
+  display: block;
+  margin: 0 0 16px 0;
+  padding: 8px 24px;
+  font-size: 1rem;
+}
+
+@media (max-width: 700px) {
+  #editors-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
